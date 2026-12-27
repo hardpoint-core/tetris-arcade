@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#090611" />
+    <title>Blockfall — Neon Tetris</title>
+      <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23090611%22/><g fill=%22%23ff4ba7%22><rect x=%2220%22 y=%2220%22 width=%2012%22 height=%2012%22 rx=%222%22/><rect x=%2234%22 y=%2220%22 width=%2012%22 height=%2012%22 rx=%222%22/><rect x=%2220%22 y=%2234%22 width=%2012%22 height=%2012%22 rx=%222%22/><rect x=%226%22 y=%2234%22 width=%2012%22 height=%2012%22 rx=%222%22/></g></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="arcade-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <div>
+            <p>Neon district</p>
+            <h1>BLOCKFALL</h1>
+          </div>
+        </div>
+        <button id="soundButton" class="icon-button" type="button" aria-label="Toggle sound" title="Toggle sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm4.5 3.5a5 5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" /></svg>
+        </button>
+      </header>
+
+      <section class="game-layout" aria-label="Blockfall game">
+        <aside class="side-panel left-panel">
+          <div class="panel-section">
+            <span class="panel-label">HOLD</span>
+            <canvas id="holdCanvas" width="144" height="144"></canvas>
+          </div>
+          <div class="panel-section score-section">
+            <span class="panel-label">SCORE</span>
+            <strong id="score">000000</strong>
+            <div class="stat-row"><span>LINES</span><b id="lines">0</b></div>
+            <div class="stat-row"><span>LEVEL</span><b id="level">1</b></div>
+          </div>
+        </aside>
+
+        <div class="board-wrap">
+          <div class="board-bezel">
+            <canvas id="board" width="300" height="600" aria-label="Tetris game board"></canvas>
+            <div id="startOverlay" class="overlay">
+              <div class="overlay-card">
+                <span class="eyebrow">Night shift 001</span>
+                <h2 id="overlayTitle">READY?</h2>
+                <button id="startButton" class="primary-button" type="button">START RUN</button>
+                <p id="overlayHint">Press Enter to begin</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel right-panel">
+          <div class="panel-section">
+            <span class="panel-label">NEXT</span>
+            <canvas id="nextCanvas" width="144" height="432"></canvas>
+          </div>
+        </aside>
+      </section>
+
+      <nav class="touch-controls" aria-label="Touch controls">
+        <button type="button" data-action="left" aria-label="Move left">←</button>
+        <button type="button" data-action="rotate" aria-label="Rotate">↻</button>
+        <button type="button" data-action="right" aria-label="Move right">→</button>
+        <button type="button" data-action="down" aria-label="Move down">↓</button>
+        <button type="button" data-action="drop" aria-label="Hard drop">⇓</button>
+      </nav>
+
+      <footer>
+        <div><kbd>←</kbd><kbd>→</kbd><span>MOVE</span></div>
+        <div><kbd>↑</kbd><span>ROTATE</span></div>
+        <div><kbd>↓</kbd><span>SOFT DROP</span></div>
+        <div><kbd>SPACE</kbd><span>HARD DROP</span></div>
+        <div><kbd>C</kbd><span>HOLD</span></div>
+        <div><kbd>P</kbd><span>PAUSE</span></div>
+      </footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
